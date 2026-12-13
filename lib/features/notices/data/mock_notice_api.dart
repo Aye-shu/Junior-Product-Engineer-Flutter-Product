@@ -34,14 +34,16 @@ class MockNoticeApi {
               final data = unreadOnly
                   ? _notices.where((notice) => !notice.isRead).toList()
                   : _notices;
-              handler.resolve(Response(
-                requestOptions: options,
-                statusCode: 200,
-                data: {
-                  'server_time': DateTime.now().toIso8601String(),
-                  'notices': data.map((notice) => notice.toJson()).toList(),
-                },
-              ));
+              handler.resolve(
+                Response(
+                  requestOptions: options,
+                  statusCode: 200,
+                  data: {
+                    'server_time': DateTime.now().toIso8601String(),
+                    'notices': data.map((notice) => notice.toJson()).toList(),
+                  },
+                ),
+              );
               return;
             }
             if (options.method == 'POST' &&
@@ -51,11 +53,13 @@ class MockNoticeApi {
               if (index >= 0) {
                 _notices[index] = _notices[index].copyWith(isRead: true);
               }
-              handler.resolve(Response(
-                requestOptions: options,
-                statusCode: 200,
-                data: {'id': id, 'is_read': true},
-              ));
+              handler.resolve(
+                Response(
+                  requestOptions: options,
+                  statusCode: 200,
+                  data: {'id': id, 'is_read': true},
+                ),
+              );
               return;
             }
             if (options.method == 'POST' && path == '/notices/read-all') {
@@ -63,24 +67,30 @@ class MockNoticeApi {
               _notices = _notices
                   .map((notice) => notice.copyWith(isRead: true))
                   .toList();
-              handler.resolve(Response(
-                requestOptions: options,
-                statusCode: 200,
-                data: {'updated': count},
-              ));
+              handler.resolve(
+                Response(
+                  requestOptions: options,
+                  statusCode: 200,
+                  data: {'updated': count},
+                ),
+              );
               return;
             }
-            handler.reject(DioException(
-              requestOptions: options,
-              type: DioExceptionType.badResponse,
-              message: 'Unknown mock endpoint',
-            ));
+            handler.reject(
+              DioException(
+                requestOptions: options,
+                type: DioExceptionType.badResponse,
+                message: 'Unknown mock endpoint',
+              ),
+            );
           } catch (error) {
-            handler.reject(DioException(
-              requestOptions: options,
-              error: error,
-              type: DioExceptionType.unknown,
-            ));
+            handler.reject(
+              DioException(
+                requestOptions: options,
+                error: error,
+                type: DioExceptionType.unknown,
+              ),
+            );
           }
         },
       ),

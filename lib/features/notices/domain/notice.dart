@@ -4,7 +4,7 @@ part 'notice.freezed.dart';
 part 'notice.g.dart';
 
 @freezed
-class Notice with _$Notice {
+abstract class Notice with _$Notice {
   const factory Notice({
     required String id,
     required String category,
@@ -17,6 +17,5 @@ class Notice with _$Notice {
     String? link,
   }) = _Notice;
 
-  factory Notice.fromJson(Map<String, dynamic> json) =>
-      _$NoticeFromJson(json);
+  factory Notice.fromJson(Map<String, dynamic> json) => _$NoticeFromJson(json);
 }

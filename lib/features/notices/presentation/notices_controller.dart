@@ -43,7 +43,7 @@ class NoticesController extends _$NoticesController {
 
   Future<bool> markRead(String id) async {
     if (_savingIds.contains(id)) return false;
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null) return false;
     final index = current.indexWhere((notice) => notice.id == id);
     if (index < 0 || current[index].isRead) return true;
@@ -67,7 +67,7 @@ class NoticesController extends _$NoticesController {
 
   Future<bool> markAllRead() async {
     if (_savingAll) return false;
-    final current = state.valueOrNull;
+    final current = state.value;
     if (current == null || current.every((notice) => notice.isRead)) {
       return true;
     }

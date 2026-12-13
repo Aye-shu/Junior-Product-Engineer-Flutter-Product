@@ -41,9 +41,9 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
                       .read(noticesControllerProvider.notifier)
                       .markRead(notice.id);
                   if (!retried && mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text('save_failed'.tr())),
-                    );
+                    ScaffoldMessenger.of(
+                      context,
+                    ).showSnackBar(SnackBar(content: Text('save_failed'.tr())));
                   }
                 },
               ),
@@ -92,7 +92,9 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
                 onChanged: (value) {
                   setState(() => _debugFailNext = value);
                   if (value) {
-                    ref.read(noticesControllerProvider.notifier).failNextRequest();
+                    ref
+                        .read(noticesControllerProvider.notifier)
+                        .failNextRequest();
                   }
                 },
               ),
@@ -104,10 +106,13 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
         child: noticesAsync.when(
           loading: () => const NoticeLoadingState(),
           error: (error, stack) => NoticeErrorState(
-            onRetry: () => ref.read(noticesControllerProvider.notifier).refresh(),
+            onRetry: () =>
+                ref.read(noticesControllerProvider.notifier).refresh(),
           ),
           data: (notices) {
-            final unreadCount = notices.where((notice) => !notice.isRead).length;
+            final unreadCount = notices
+                .where((notice) => !notice.isRead)
+                .length;
             final visible = notices.where((notice) {
               if (_category != 'all' && notice.category != _category) {
                 return false;
@@ -117,7 +122,8 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
 
             return RefreshIndicator(
               color: AppColors.teal,
-              onRefresh: () => ref.read(noticesControllerProvider.notifier).refresh(),
+              onRefresh: () =>
+                  ref.read(noticesControllerProvider.notifier).refresh(),
               child: CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
@@ -134,7 +140,8 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
                                 _unreadOnly = false;
                                 _expandedId = null;
                               });
-                              ref.read(noticesControllerProvider.notifier)
+                              ref
+                                  .read(noticesControllerProvider.notifier)
                                   .setUnreadFilter(false);
                             },
                           ),
@@ -148,7 +155,8 @@ class _NoticesScreenState extends ConsumerState<NoticesScreen> {
                                 _unreadOnly = true;
                                 _expandedId = null;
                               });
-                              ref.read(noticesControllerProvider.notifier)
+                              ref
+                                  .read(noticesControllerProvider.notifier)
                                   .setUnreadFilter(true);
                             },
                           ),
@@ -268,7 +276,9 @@ class _FilterChip extends StatelessWidget {
             Text(
               label,
               style: TextStyle(
-                color: selected ? Colors.white : Theme.of(context).colorScheme.onSurface,
+                color: selected
+                    ? Colors.white
+                    : Theme.of(context).colorScheme.onSurface,
                 fontWeight: FontWeight.w600,
                 fontSize: 13,
               ),
@@ -317,13 +327,17 @@ class _CategoryChip extends StatelessWidget {
       onSelected: (_) => onTap(),
       showCheckmark: false,
       labelStyle: TextStyle(
-        color: selected ? Colors.white : Theme.of(context).colorScheme.onSurface,
+        color: selected
+            ? Colors.white
+            : Theme.of(context).colorScheme.onSurface,
         fontSize: 12,
         fontWeight: FontWeight.w600,
       ),
       selectedColor: AppColors.teal,
       backgroundColor: Colors.transparent,
-      side: BorderSide(color: selected ? AppColors.teal : Theme.of(context).dividerColor),
+      side: BorderSide(
+        color: selected ? AppColors.teal : Theme.of(context).dividerColor,
+      ),
       shape: const StadiumBorder(),
       visualDensity: VisualDensity.compact,
       padding: const EdgeInsets.symmetric(horizontal: 5),

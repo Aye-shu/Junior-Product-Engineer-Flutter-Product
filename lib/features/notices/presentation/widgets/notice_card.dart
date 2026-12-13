@@ -57,15 +57,17 @@ class NoticeCard extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: isUnread
                           ? AppColors.paleTeal
-                          : (isDark ? const Color(0xFF26343B) : const Color(0xFFF1F4F5)),
+                          : (isDark
+                                ? const Color(0xFF26343B)
+                                : const Color(0xFFF1F4F5)),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Icon(
                       notice.category == 'exams'
                           ? Icons.campaign_outlined
                           : notice.category == 'classes'
-                              ? Icons.groups_2_outlined
-                              : Icons.flag_outlined,
+                          ? Icons.groups_2_outlined
+                          : Icons.flag_outlined,
                       color: isUnread ? AppColors.teal : Colors.blueGrey,
                       size: 22,
                     ),
@@ -80,8 +82,12 @@ class NoticeCard extends StatelessWidget {
                           style: TextStyle(
                             color: isUnread
                                 ? theme.colorScheme.onSurface
-                                : theme.colorScheme.onSurface.withValues(alpha: 0.58),
-                            fontWeight: isUnread ? FontWeight.w700 : FontWeight.w500,
+                                : theme.colorScheme.onSurface.withValues(
+                                    alpha: 0.58,
+                                  ),
+                            fontWeight: isUnread
+                                ? FontWeight.w700
+                                : FontWeight.w500,
                             fontSize: 14,
                             height: 1.3,
                           ),
@@ -90,7 +96,9 @@ class NoticeCard extends StatelessWidget {
                         Text(
                           '${notice.publishedAt.substring(0, 5)} · $category',
                           style: TextStyle(
-                            color: theme.colorScheme.onSurface.withValues(alpha: 0.55),
+                            color: theme.colorScheme.onSurface.withValues(
+                              alpha: 0.55,
+                            ),
                             fontSize: 12,
                           ),
                         ),

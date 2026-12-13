@@ -36,7 +36,11 @@ class NoticeLoadingState extends StatelessWidget {
 }
 
 class _SkeletonBox extends StatelessWidget {
-  const _SkeletonBox({required this.width, required this.height, required this.color});
+  const _SkeletonBox({
+    required this.width,
+    required this.height,
+    required this.color,
+  });
 
   final double width;
   final double height;
@@ -44,13 +48,13 @@ class _SkeletonBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-        width: width,
-        height: height,
-        decoration: BoxDecoration(
-          color: color,
-          borderRadius: BorderRadius.circular(9),
-        ),
-      );
+    width: width,
+    height: height,
+    decoration: BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(9),
+    ),
+  );
 }
 
 class NoticeEmptyState extends StatelessWidget {
@@ -74,17 +78,25 @@ class NoticeEmptyState extends StatelessWidget {
                 color: AppColors.paleTeal,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.campaign_outlined, size: 42, color: AppColors.teal),
+              child: const Icon(
+                Icons.campaign_outlined,
+                size: 42,
+                color: AppColors.teal,
+              ),
             ),
             const SizedBox(height: 20),
             Text(
               unreadOnly ? 'caught_up'.tr() : 'no_notices'.tr(),
               textAlign: TextAlign.center,
-              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
             ),
             const SizedBox(height: 7),
             Text(
-              unreadOnly ? 'caught_up_subtitle'.tr() : 'no_notices_subtitle'.tr(),
+              unreadOnly
+                  ? 'caught_up_subtitle'.tr()
+                  : 'no_notices_subtitle'.tr(),
               textAlign: TextAlign.center,
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: theme.colorScheme.onSurface.withValues(alpha: 0.58),
@@ -119,13 +131,19 @@ class NoticeErrorState extends StatelessWidget {
                 color: Color(0xFFFCEBEC),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.warning_amber_rounded, size: 40, color: AppColors.error),
+              child: const Icon(
+                Icons.warning_amber_rounded,
+                size: 40,
+                color: AppColors.error,
+              ),
             ),
             const SizedBox(height: 20),
             Text(
               'load_error_title'.tr(),
               textAlign: TextAlign.center,
-              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
             ),
             const SizedBox(height: 7),
             Text(

@@ -18,13 +18,17 @@ class NoticeRepository {
     final saved = <String, bool>{};
     for (final entry in savedFlags) {
       final separator = entry.lastIndexOf('|');
-      if (separator > 0) saved[entry.substring(0, separator)] =
-          entry.substring(separator + 1) == 'true';
+      if (separator > 0) {
+        saved[entry.substring(0, separator)] =
+            entry.substring(separator + 1) == 'true';
+      }
     }
     final restored = notices
-        .map((notice) => saved.containsKey(notice.id)
-            ? notice.copyWith(isRead: saved[notice.id]!)
-            : notice)
+        .map(
+          (notice) => saved.containsKey(notice.id)
+              ? notice.copyWith(isRead: saved[notice.id]!)
+              : notice,
+        )
         .toList();
     return unreadOnly
         ? restored.where((notice) => !notice.isRead).toList()

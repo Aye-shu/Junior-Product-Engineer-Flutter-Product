@@ -10,10 +10,7 @@ class Notice101App extends StatelessWidget {
 
   static final GoRouter _router = GoRouter(
     routes: [
-      GoRoute(
-        path: '/',
-        builder: (context, state) => const NoticesScreen(),
-      ),
+      GoRoute(path: '/', builder: (context, state) => const NoticesScreen()),
     ],
   );
 
