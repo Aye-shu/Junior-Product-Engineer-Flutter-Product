@@ -42,23 +42,34 @@ class NoticesController extends _$NoticesController {
   }
 
   Future<bool> markRead(String id) async {
-    if (_savingIds.contains(id)) return false;
+    // Ignore duplicate taps without showing a false failure.
+    if (_savingIds.contains(id) || _savingAll) return true;
+
     final current = state.value;
     if (current == null) return false;
+
     final index = current.indexWhere((notice) => notice.id == id);
     if (index < 0 || current[index].isRead) return true;
 
     _savingIds.add(id);
-    final previous = current;
+
     state = AsyncData([
       for (final notice in current)
         if (notice.id == id) notice.copyWith(isRead: true) else notice,
     ]);
+
     try {
       await _repository.markRead(id);
       return true;
     } catch (_) {
-      state = AsyncData(previous);
+      // Roll back only this notice, preserving other updates.
+      final latest = state.value;
+      if (latest != null) {
+        state = AsyncData([
+          for (final notice in latest)
+            if (notice.id == id) notice.copyWith(isRead: false) else notice,
+        ]);
+      }
       return false;
     } finally {
       _savingIds.remove(id);
@@ -66,16 +77,21 @@ class NoticesController extends _$NoticesController {
   }
 
   Future<bool> markAllRead() async {
-    if (_savingAll) return false;
+    // Ignore duplicate taps without showing a false failure.
+    if (_savingAll || _savingIds.isNotEmpty) return true;
+
     final current = state.value;
     if (current == null || current.every((notice) => notice.isRead)) {
       return true;
     }
+
     _savingAll = true;
     final previous = current;
+
     state = AsyncData([
       for (final notice in current) notice.copyWith(isRead: true),
     ]);
+
     try {
       await _repository.markAllRead(current);
       return true;
@@ -87,8 +103,7 @@ class NoticesController extends _$NoticesController {
     }
   }
 
-  Future<void> failNextRequest() async {
-    final repository = await ref.read(noticeRepositoryProvider.future);
-    repository.failNextRequest();
+  void failNextRequest() {
+    _repository.failNextRequest();
   }
 }

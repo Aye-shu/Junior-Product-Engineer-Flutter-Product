@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:notice_101/app/notice_101_app.dart';
 import 'package:notice_101/features/notices/domain/notice.dart';
 import 'package:notice_101/features/notices/presentation/notices_controller.dart';
+import 'package:notice_101/features/notices/presentation/widgets/notice_states.dart';
 
 // A test controller that returns an empty notice list.
 // It prevents the widget test from starting the delayed mock API request.
@@ -46,5 +47,6 @@ void main() {
 
     expect(find.byType(Notice101App), findsOneWidget);
     expect(find.byType(MaterialApp), findsOneWidget);
+    expect(find.byType(NoticeEmptyState), findsOneWidget);
   });
 }
