@@ -1,0 +1,23 @@
+{
+  "notices": "Notices",
+  "mark_all_read": "Mark all read",
+  "all": "All",
+  "unread": "Unread",
+  "classes": "Classes",
+  "exams": "Exams",
+  "general": "General",
+  "new": "New",
+  "no_notices": "No notices yet",
+  "no_notices_subtitle": "New notices from your school show up here",
+  "caught_up": "You're all caught up",
+  "caught_up_subtitle": "There are no unread notices right now.",
+  "load_error_title": "Couldn't load notices",
+  "load_error_body": "Check your connection and try again.",
+  "retry": "Retry",
+  "save_failed": "Couldn't mark as read",
+  "mark_all_failed": "Couldn't mark all as read",
+  "debug_fail_next": "Fail next request",
+  "debug_mode": "Debug",
+  "published": "Published",
+  "attachment": "Attachment"
+}
