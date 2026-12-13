@@ -84,6 +84,4 @@ The assessment scope is intentionally kept to the specified mock notice board. F
 
 ## AI usage log
 
-The following is the project-creation prompt used for this deliverable:
-
-1. "read this pdf . and create the project exactly the way it mention on this pdf dont change or add anything else outside this guideline . make it professionally"
+All project-creation prompts are recorded in [`AI_USAGE_LOG.md`](AI_USAGE_LOG.md), one by one.
